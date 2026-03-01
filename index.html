@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You & Me, Across Every Distance ❤️</title>
+
+<style>
+    body {
+        background: linear-gradient(145deg, #ff9bb5, #ff6f91);
+        margin: 0;
+        font-family: "Georgia", serif;
+        color: white;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.18);
+        padding: 30px;
+        border-radius: 18px;
+        backdrop-filter: blur(5px);
+        width: 85%;
+        margin: auto;
+        box-shadow: 0 0 20px rgba(255,255,255,0.25);
+        display: none;
+    }
+
+    .active {
+        display: block;
+    }
+
+    button {
+        background: white;
+        color: #ff4f75;
+        border: none;
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .circle-img {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 0 18px rgba(255,255,255,0.7);
+        margin: 10px;
+    }
+
+    .nickname {
+        background: rgba(255,255,255,0.25);
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 12px;
+        margin: 8px;
+        font-size: 20px;
+        box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>❤️ You & Me — Our Long Distance Love ❤️</h1>
+
+<!-- Step 1 -->
+<div class="card active" id="step1">
+    <h2>Chapter 1 — The Day We Found Each Other</h2>
+
+    <img src="shailu.png" class="circle-img">
+    <img src="ashmu.png" class="circle-img">
+
+    <p>We were miles apart, yet somehow…  
+    fate made our souls notice each other.</p>
+
+    <button onclick="next(1)">Continue</button>
+</div>
+
+<!-- Step 2 -->
+<div class="card" id="step2">
+    <h2>Chapter 2 — Our Cute Nicknames 🥺❤️</h2>
+
+    <p>We don’t just call each other by names…  
+    we call each other by feelings:</p>
+
+    <div class="nickname">Jaanu</div>
+    <div class="nickname">Mann</div>
+    <div class="nickname">Baby</div>
+    <div class="nickname">Ashmu ❤️</div>
+    <div class="nickname">Shailu ❤️</div>
+
+    <button onclick="next(2)">Next</button>
+</div>
+
+<!-- Step 3 -->
+<div class="card" id="step3">
+    <h2>Chapter 3 — A Little Question</h2>
+
+    <p>What do I mean to you, my love?</p>
+
+    <button onclick="pick('safe')">You are my safe place</button><br><br>
+    <button onclick="pick('happy')">You are my happiness</button><br><br>
+    <button onclick="pick('soul')">You are my soulmate</button>
+
+    <p id="choiceText"></p>
+
+    <button onclick="next(3)">Continue</button>
+</div>
+
+<!-- Step 4 -->
+<div class="card" id="step4">
+    <h2>Chapter 4 — Even From Far Away…</h2>
+
+    <p>Select how I make you feel:</p>
+
+    <button onclick="feel('close')">Close, even from miles away</button><br><br>
+    <button onclick="feel('warm')">Warm, like a hug I miss</button><br><br>
+    <button onclick="feel('forever')">Loved, in every universe</button>
+
+    <p id="feelText"></p>
+
+    <button onclick="next(4)">Next</button>
+</div>
+
+<!-- NEW STEP: THE NO BUTTON GAME -->
+<div class="card" id="step5">
+    <h2>One Question, My Ashmu ❤️</h2>
+
+    <p>Do you love me, Jaanu? 😏</p>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+    <button id="noBtn" onclick="noClicked()">No 😒</button>
+
+    <p id="noWarning"></p>
+</div>
+
+<!-- Final -->
+<div class="card" id="step6">
+    <h2>💌 A Letter From Me to You, My Ashmu</h2>
+
+    <img src="ashmu.png" class="circle-img">
+
+    <p id="finalMessage"></p>
+</div>
+
+<script>
+function next(n) {
+    document.getElementById("step" + n).classList.remove("active");
+    document.getElementById("step" + (n + 1)).classList.add("active");
+}
+
+function pick(type) {
+    let msg = "";
+    if (type === "safe") msg = "And you are the place where my heart rests.";
+    if (type === "happy") msg = "Your happiness is the reason I try every day.";
+    if (type === "soul") msg = "I knew it… because my soul recognized you too.";
+    document.getElementById("choiceText").innerHTML = msg;
+}
+
+function feel(type) {
+    let msg = "";
+    if (type === "close") msg = "No distance can change what we are.";
+    if (type === "warm") msg = "Your voice feels like home to me.";
+    if (type === "forever") msg = "Loving you feels like destiny.";
+    document.getElementById("feelText").innerHTML = msg;
+}
+
+let noClicks = 0;
+
+function noClicked() {
+    noClicks++;
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const warning = document.getElementById("noWarning");
+
+    if (noClicks === 1) {
+        warning.innerHTML = "Are you sure, Jaanu? 😢";
+    } 
+    else if (noClicks === 2) {
+        warning.innerHTML = "Think again, Mann… 😟";
+    } 
+    else {
+        // Make NO run away
+        let x = Math.random() * 60 + 10;
+        let y = Math.random() * 60 + 10;
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "%";
+        noBtn.style.top = y + "%";
+
+        // Make YES bigger
+        yesBtn.style.transform = "scale(" + (1 + noClicks * 0.2) + ")";
+        warning.innerHTML = "You can't escape saying yes, Baby 😏❤️";
+    }
+}
+
+function yesClicked() {
+    next(5);
+}
+
+window.onload = () => {
+    document.getElementById("finalMessage").innerHTML =
+    "My Ashmu, even though we are far apart, you are the closest thing to my heart. You call me Shailu, and somehow that one word makes me feel loved in a way nothing else can. I don't know how two people so far can feel so connected… but we did. And I’m grateful every single day. This distance is temporary — but my love for you is forever.";
+};
+</script>
+
+</body>
+</html>
